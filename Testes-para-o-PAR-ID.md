@@ -59,3 +59,20 @@ function iniciais($pals) {
 }
 ?>
 ```
+
+## Resultados preliminares
+
+De um total de 645 nomes, 47 tiveram suas siglas obtidas por estas regras básicas, 
+
+* Regra do nome de 3 letras: apenas 4 nomes, `ITU`, `JAU`, `POA` e `URU`.
+
+* Regras das iniciais das 3 palavras sem preposição: 43 nomes. Amostra: `ASB`= AGUAS DE SANTA BARBARA, `ASB`= AGUAS DE SANTA BARBARA, `ASP`= AGUAS DE SAO PEDRO, `BES`= BOA ESPERANCA DO SUL, ...,  `VGP`= VARGEM GRANDE PAULISTA, `VGS`= VARGEM GRANDE DO SUL, `VAA`= VISTA ALEGRE DO ALTO.
+
+### Tratamento das colisões
+
+* `SJB` ficou com SAO JOSE DO BARREIRO  (de 1859 com ~4100 mil habitantes), SAO JOAQUIM DA BARRA de 1898 é só alguns anos mais nova, mas tem ~51000 mil habitantes, 12 vezes mais. A regra de qualquer forma é a data de fundação (cuidado com casos de mudança maior de nome, aí o correto seria usar a data de renomeação se for mais do que simples acentos).
+
+* `SAA` ficou com SANTO ANTONIO DA ALEGRIA. fundada em  1866 (SANTO ANTONIO DO ARACANGUA é de 1923 e de qualquer forma a ordem alfabética ditaria mesmo resultado)
+
+* `SAP` ficou com SANTO ANTONIO DE POSSE, fundada em 1850 (22200 mil hab), ao invés de SANTO ANTONIO DO PINHAL	 (1860 e 6500 mil hab).
+
