@@ -4,8 +4,8 @@ $url = 'https://github.com/datasets-br/city-codes/raw/master/data/br-city-codes.
 
 // CARGA:
 $NOM = []; // Nome Oficial de Município
-if (($handle = fopen($url, "r")) !== FALSE) { // só SP
-    while (($x = fgetcsv($handle, 1000, ",")) !== FALSE) if (count($x)>2 && $x[1]=='SP') $NOM[]=$x[0];
+if (($handle = fopen($url, "r")) !== FALSE) {
+    while (($data = fgetcsv($handle, 1000, ",")) !== FALSE) if (count($data)>2 && $data[1]=='SP') $NOM[]=$data[0];
     fclose($handle);
 } else
    exit("\nERRO ao abrir planilha das cidades em \n\t$url\n");
@@ -13,17 +13,27 @@ $NF[]=[]; // Abrev-Nome
 
 // // PROCESSO 1
 $N = array_map(
-        function ($x) { $x=strtoupper(desacent($x)); return ['',1,$x,$x]; }
-                        // usado, sem preposicao, original
+	function ($x) { $x=strtoupper(desacent($x)); return ['',1,$x,$x]; }
+                        // 0=usado, 1=palavras, 2=nome sem preposicao, 3=nome original
        ,$NOM
 );
+$ok=false; //global
 for($i=0; $i<count($N); $i++) {
+  $ok = false;
   $aux = 0;
-  $N[$i][2] = preg_replace('/ (?:D[AO]S?|DE) /', ' ', $N[$i][2], -1, $aux);
+  $N[$i][2] = preg_replace("/( (?:D[AO]S?|DE) | D')/", ' ', $N[$i][2], -1, $aux);
   $pals = explode(' ',$N[$i][2]);
+  $pals2 = explode(' ', str_replace(" D'",' D ',$N[$i][3]) );
   $N[$i][1] = count($pals);
-  if ($N[$i][1]==1 && strlen($N[$i][2])==3)  setNF( $N[$i], $N[$i][2] );
-  elseif ($N[$i][1]==3)  setNF( $N[$i], iniciais($pals) );
+  $vog0 = semVogais($pals[0]);
+  $ini0cut = substr($pals[0],0,3);
+  if ($N[$i][1]==1 && strlen($N[$i][2])==3)  setNF( $N[$i], $N[$i][2], 1); // regra 1 exata
+  if (!$ok && $N[$i][1]==3)      setNF( $N[$i], iniciais($pals)  , 2);  // regra 2 sem preposicao
+  if (!$ok && $N[$i][1]==1 && strlen($vog0)==3)  setNF( $N[$i], $vog0 , 3);  // regra 3, usa preposicao
+  if (!$ok && count($pals2)==3)  setNF( $N[$i], iniciais($pals2) , 4);  //
+  if (!$ok && $N[$i][1]==1)  setNF( $N[$i], $ini0cut , 5);
+  if (!$ok && $N[$i][1]==2)  setNF( $N[$i], substr($vog0,0,1).substr(semVogais($pals[1]),0,2)  , 7);
+  //if (!$ok && $N[$i][1]>3)      setNF( $N[$i], iniciais($pals)  , 8);
 }
 
 $i=1;
@@ -36,7 +46,14 @@ foreach ($N as $r) {
   $i++;
 }
 $T1 = $TOT - $T2;
-print "\n ... de TOT=$TOT temos $T1 sem resolver e $T2 resolvidas. \n$out\n";
+print "\n ... de $TOT temos $T2 resolvidas. \n$out\n";
+print "\n De $TOT temos $T1 sem resolver e $T2 resolvidas.\n";
+//  De 645 temos 598 sem resolver e 47 resolvidas.
+
+$xx=array_keys($NF);
+sort($xx);
+foreach ($xx as $abrev)
+  print " $abrev "; // ({$NF[$abrev]});
 
 // // // LIB
 
@@ -44,12 +61,20 @@ function desacent($str) {
         return iconv('UTF-8', 'ASCII//TRANSLIT', $str);
 }
 
-function setNF(&$r,$abrev) {
+function setNF(&$r,$abrev,$regra=0) {
+  global $ok;
   global $NF;
-  if (isset($NF[$abrev])) { print "\n -- COLISAO EM $abrev ($r[3])"; return false; }
+  $ok=false;
+  if (isset($NF[$abrev])) { print "\n -- COLISAO na regra-$regra com $abrev ($r[3])"; return $ok; }
   $NF[$abrev] = $r[3];
   $r = [ $abrev, $r[1], $r[2], $r[3] ];
-  return true;
+  $ok=true;
+  return $ok;
+}
+
+function semVogais($x) {
+  $a = substr($x,0,1);
+  return $a.preg_replace('/[AEIOU]+/', '', substr($x,1));
 }
 
 function iniciais($pals) {
