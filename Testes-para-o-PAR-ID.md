@@ -85,6 +85,17 @@ function iniciais($pals) {
 ?>
 ```
 
+## No PostgreSQL 
+
+```sql
+CREATE VIEW vw_city3letter AS
+  SELECT name, state, wdid , idibge , replace(upper(lexlabel),'.',' ') as stdname, creation, extinction 
+  FROM dataset.vw_br_city_codes
+  ; -- WHERE state='SP'
+```
+
+Usando o a representacao lexlabel a unica diferença é que nomes como  "Conquista D'Oeste" (MT) se tornem `CONQUISTA D OESTE`...
+
 ## Resultados preliminares
 
 De um total de 645 nomes, 47 tiveram suas siglas obtidas por estas regras básicas, 
