@@ -1,5 +1,27 @@
+CLP - Código de Localização de Portão
+
+echo hexdec( hash("crc32b", "SP-SPA-456901-207") )."\n";'
+
 ```php
 <?php
+$rodoCods = ['BR-381'=>'B7', ''=>'']; // base34 (I e O viram Y e Z)
+
+$AMOSTRAS = [
+ 'SP-GUA-7053171-k201'=>'Rodovia Fernão Dias, Km 201 • CEP 07053-171', // portão empresa de logística em Guarulhos
+ 'BR381-k201'=>'Rodovia Fernão Dias, Km 201',
+ 'SP-GUA0B7-k201'=>'Rodovia Fernão Dias, Km 201 • Guarulhos - SP', // forma canônica
+ 'SP-GUA0B7-k201'=>'Rodovia Fernão Dias, Km 201 • Guarulhos - SP', // forma canônica
+ 'SP-ATB0B7-65700'=>'Rodovia Fernão Dias, Km 65,7 • Atibaia - SP', // cancelas do Pedágio
+ 'SP-SPA-456901-207'=>'Rua Quintana, 206 • CEP 04569-010', // portaria da Hípíca em São Paulo
+ 'SP-CAM-3087-1671'=>'Av. Dr. Heitor Penteado, 1671 • CEP 13087-000', // portão principal do parque em Campinas
+];
+foreach($AMOSTRAS as $CLP=>$END) {
+  $x= strtoupper(base_convert( hash('crc32b', $CLP), 16, 34 )); 
+  $v=substr( str_replace(["I","O"],["Y","Z"],$x) , 0, 2); 
+  print "\nCLP:$CLP/$v\t($END)";
+}
+print "\n-------\n";
+
 $url = 'https://github.com/datasets-br/city-codes/raw/master/data/br-city-codes.csv';
 
 // CARGA:
