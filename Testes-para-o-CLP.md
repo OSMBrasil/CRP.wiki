@@ -1,10 +1,45 @@
-CLP - Código de Localização de Portão
+testes e introdução
 
-echo hexdec( hash("crc32b", "SP-SPA-456901-207") )."\n";'
+##CLP - Código de Localização de Portão
+
+**Sintaxe**: `CLP:` + *UF* + `-` *Cidade3letras* + *Classificação* + *ViaCódigo* + `-` + *DistânciaVia*
+
+Variável | Descrição 
+---------| ---------
+*UF* | Sigla 2 letras oficial do estado
+*Cidade3letras* | Sigla 3 letras da cidade
+*Classificação* | Separador e jurisdição:<br/>`0`=via federal<br/>`1`=via estadual<br/>`2`=via municipal<br/>`3`=via particular<br/>`4`=trilha marginal a rio ou ferrovia<br/>`5`=via secundária não-oficial<br/>`6` ou `-`=via referida por CEP
+*ViaCódigo* | Número inteiro atribuído por autoridade da respectiva jurisdição, representado na base-34. 
+*DistânciaVia* | Distância em metros percorrida ao longo da via até o portão.  Prefixo `k` permite expressar quilômetros.
+
+Exemplos:
+
+Local e endereço usual  | CLP (canônico destacado)
+--------------------------------------- |--------------------------------
+Portão empresa de logística em Guarulhos<br/>Rodovia Fernão Dias, Km 201 • CEP 07053-171| **`SP-GUA0B7-k201/11`** <br/>`SP-GUA-7053171-k201/1Y`<br/>`BR381-k201/2E`
+Cancelas do Pedágio em Atibaia<br/>Rodovia Fernão Dias, Km 65,7| **`SP-ATB0B7-65700/23`** 
+Portão principal da Hípica em São Paulo<br/>Rua Quintana, 206 • CEP 04569-010| **`SP-SPA-456901-206/10`** 
+Portão principal de parque em Campinas<br/>Av. Dr. Heitor Penteado, 1671 • CEP 13087-000| **`SP-CAM-3087-1671/19`** 
+
+----
+SP-GUA-7053171-k201/33 | (Rodovia Fernão Dias, Km 201 • CEP 07053-171)
+BR381-k201/3H	(Rodovia Fernão Dias, Km 201)
+SP-GUA0B7-k201/H2	(Rodovia Fernão Dias, Km 201 • Guarulhos - SP)
+SP-ATB0B7-65700/30	(Rodovia Fernão Dias, Km 65,7 • Atibaia - SP)
+SP-SPA-456901-206/3G	(Rua Quintana, 206 • CEP 04569-010)
+SP-CAM-3087-1671/1P	(Av. Dr. Heitor Penteado, 1671 • CEP 13087-000)
+
+CLP:SP-GUA-7053171-k201/1Y	(Rodovia Fernão Dias, Km 201 • CEP 07053-171)
+CLP:BR381-k201/2E	(Rodovia Fernão Dias, Km 201)
+CLP:SP-GUA0B7-k201/11	(Rodovia Fernão Dias, Km 201 • Guarulhos - SP)
+CLP:SP-ATB0B7-65700/23	(Rodovia Fernão Dias, Km 65,7 • Atibaia - SP)
+CLP:SP-SPA-456901-206/10	(Rua Quintana, 206 • CEP 04569-010)
+CLP:SP-CAM-3087-1671/19	(Av. Dr. Heitor Penteado, 1671 • CEP 13087-000)
+
 
 ```php
 <?php
-$rodoCods = ['BR-381'=>'B7', ''=>'']; // base34 (I e O viram Y e Z)
+$rodoCods = ['BR-381'=>'B7', 'BR-116'=>'']; // base34 (I e O viram Y e Z)
 
 $AMOSTRAS = [
  'SP-GUA-7053171-k201'=>'Rodovia Fernão Dias, Km 201 • CEP 07053-171', // portão empresa de logística em Guarulhos
