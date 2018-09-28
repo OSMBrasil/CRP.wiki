@@ -1,3 +1,9 @@
+Ideal já instalar o nominatim... focando no Brasil. 
+
+Para aprender a usar base de dados osm2pgsql, ver
+ https://github.com/openstreetmap/osm2pgsql/blob/master/tests/regression-test.py
+porém parece ser outra estrutura.
+
 Reproduzindo passo-a-passo dos comandos no servidor UBUNTU 16 LTS.
 
 ```
