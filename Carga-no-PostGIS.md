@@ -86,6 +86,7 @@ Osm2pgsql took 2069s overall
 ## Controles
 *  Jaguarão https://www.openstreetmap.org/relation/242390
 * Jaraguá do Sul https://www.openstreetmap.org/relation/296625  Verificar IBGE:GEOCODIGO e wikidata=Q1022458
+* https://www.openstreetmap.org/relation/3758
 
 ## consultas 
 
