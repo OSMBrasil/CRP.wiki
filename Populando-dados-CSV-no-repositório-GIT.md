@@ -1,3 +1,10 @@
+Lembretes:
+* atualizar https://github.com/datasets-br/city-codes com novos dados do IBGE e da Wikidata
+* reusar convenções do [Stable](https://github.com/OSMBrasil/stable), por exemplo nomes de cidade por CamelCase.
+* IBGE, carregar integral, com algoritmo de scan files, etc. Agro2017 e endereços censo2010, ou direto do portal endereços.
+ 
+----
+
 Transformando dados do `osm_planet_br` em relatórios de CEP.
 
 ```sql
