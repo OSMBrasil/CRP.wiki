@@ -64,16 +64,17 @@ group by 1,2 having count(distinct cep)>1 order by 3 desc
 ```
 Em SP 446 municípios com mais de um CEP distinto na região rural, deles 6 com mais de 100, a maioria (357) com menos de 10. 
 
- cod_municipio_sp |        lexlabel         | ceps distintos
+cod_municipio_sp |     lexlabel         | ceps distintos
 ---------------|-------------------------|------
-         50308 | sao_paulo               |  204
-          9502 | campinas                |  159
-         25904 | jundiai                 |  127
-         30607 | mogi_cruzes             |  126
-         49805 | sao_jose_rio_preto      |  120
-         52502 | suzano                  |  102
-         29005 | marilia                 |   76
-         38709 | piracicaba              |   75
+50308 | sao_paulo               |  204
+9502 | campinas                |  159
+25904 | jundiai                 |  127
+30607 | mogi_cruzes             |  126
+49805 | sao_jose_rio_preto      |  120
+52502 | suzano                  |  102
+29005 | marilia                 |   76
+38709 | piracicaba              |   75
+...|...|...
 
 ## Criando arquivos
 Linhas de shell para preparar o diretório `/tmp/stable`  com o material:
