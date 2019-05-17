@@ -49,6 +49,32 @@ CREATE VIEW vw_kx_br_ceps_from_osm AS
       ORDER BY cep
 ;
 ```
+
+## Dados IBGE-agro2017
+```sql
+SELECT cod_municipio, count(distinct cep) ceps_distintos, count(*) ceps 
+from ibge_agro2017 where cep is not null 
+group by 1 
+; -- em SP são 640 municípios
+SELECT cod_municipio, lexlabel, count(distinct cep) ceps
+     --  count(*) n, count(*) FILTER (WHERE is_cep_in_range) n_inrange
+from vw_ibge_agro2017_full where cep is not null 
+group by 1,2 having count(distinct cep)>1 order by 3 desc
+; -- 446
+```
+Em SP 446 municípios com mais de um CEP distinto na região rural, deles 6 com mais de 100, a maioria (357) com menos de 10. 
+
+ cod_municipio_sp |        lexlabel         | ceps distintos
+---------------|-------------------------|------
+         50308 | sao_paulo               |  204
+          9502 | campinas                |  159
+         25904 | jundiai                 |  127
+         30607 | mogi_cruzes             |  126
+         49805 | sao_jose_rio_preto      |  120
+         52502 | suzano                  |  102
+         29005 | marilia                 |   76
+         38709 | piracicaba              |   75
+
 ## Criando arquivos
 Linhas de shell para preparar o diretório `/tmp/stable`  com o material:
 ```sh
